@@ -1,0 +1,10 @@
+# The app's source (a Vite + React + TypeScript project exported from Bolt) is
+# committed only as a zip archive, so the build extracts it first, then installs
+# dependencies with npm (package-lock.json) and runs Vite inside ./project.
+[build]
+  command = "unzip -o -q project-bolt-sb1-wysu4kwq.zip && cd project && npm ci && npm run build"
+  publish = "project/dist"
+
+[build.environment]
+  # Vite 7 requires Node 20.19+ or 22.12+
+  NODE_VERSION = "22"
